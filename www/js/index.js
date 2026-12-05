@@ -74,7 +74,7 @@ async function cargarCategorias() {
   }
 }
 
-// 4. LISTADO DE SITIOS POR CATEGORÍA
+// 4. LISTADO Y BORRADO DE SITIOS POR CATEGORÍA
 async function cargarSites(categoriaId) {
   try {
     const categoriaDetalle = await api.getCategoryById(categoriaId);
@@ -113,6 +113,19 @@ async function cargarSites(categoriaId) {
         });
         tdAcciones.appendChild(btnAbrir);
       }
+
+      const btnEliminarSite = document.createElement("button");
+      btnEliminarSite.innerText = "Eliminar";
+      btnEliminarSite.type = "button";
+      btnEliminarSite.addEventListener("click", async () => {
+        try {
+          await api.deleteSite(site.id);
+          cargarSites(categoriaId);
+        } catch (error) {
+          console.error("Error al eliminar el sitio:", error);
+        }
+      });
+      tdAcciones.appendChild(btnEliminarSite);
 
       tr.appendChild(tdSitio);
       tr.appendChild(tdUser);
