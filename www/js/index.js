@@ -5,12 +5,13 @@ const inputNombre = document.getElementById("nombre-categoria");
 const errorNombre = document.getElementById("error-nombre-categoria");
 const btnCancelar = document.getElementById("btn-cancelar-categoria");
 const btnGuardar = document.getElementById("btn-guardar-categoria");
+const btnCrearSitio = document.getElementById("btn-crear-sitio");
 const listaCategorias = document.getElementById("lista-categorias");
 const listaWebs = document.getElementById("lista-webs");
 
 let categoriaSeleccionadaId = null;
 
-// 2. EVENTOS DEL MODAL
+// 2. EVENTOS DE NAVEGACIÓN Y MODAL
 btnCrearCategoria.addEventListener("click", () => {
   inputNombre.value = "";
   errorNombre.innerText = "";
@@ -19,6 +20,14 @@ btnCrearCategoria.addEventListener("click", () => {
 
 btnCancelar.addEventListener("click", () => {
   modalCategoria.classList.add("oculto");
+});
+
+btnCrearSitio.addEventListener("click", () => {
+  if (!categoriaSeleccionadaId) {
+    alert("Primero debes seleccionar una categoría de la lista.");
+    return;
+  }
+  window.location.href = `site.html?categoryId=${categoriaSeleccionadaId}`;
 });
 
 // 3. CARGA Y BORRADO DE CATEGORÍAS
@@ -37,7 +46,6 @@ async function cargarCategorias() {
       btnEliminar.innerText = "X";
       btnEliminar.type = "button";
 
-      // Al hacer clic en la categoría, cargamos sus sitios en la tabla
       li.addEventListener("click", () => {
         categoriaSeleccionadaId = categoria.id;
         cargarSites(categoria.id);

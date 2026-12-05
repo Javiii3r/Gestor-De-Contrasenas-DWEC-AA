@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Añadir Sitio</title>
+    <script src="js/api.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Añadir Nuevo Sitio</h1>
+    </header>
+
+    <main style="display: block">
+      <form id="form-site">
+        <div>
+          <label for="site-name">Nombre *</label>
+          <input type="text" id="site-name" placeholder="Ej. Google" />
+        </div>
+
+        <div>
+          <label for="site-url">URL</label>
+          <input type="url" id="site-url" placeholder="https://google.com" />
+        </div>
+
+        <div>
+          <label for="site-user">User *</label>
+          <input type="text" id="site-user" placeholder="Tu usuario o email" />
+        </div>
+
+        <div>
+          <label for="site-password">Password *</label>
+          <input type="password" id="site-password" placeholder="********" />
+        </div>
+
+        <p id="error-site" class="error"></p>
+
+        <div class="botones-form">
+          <button type="button" id="btn-cancelar-site">Cancel</button>
+          <button type="submit" id="btn-guardar-site">Save</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
