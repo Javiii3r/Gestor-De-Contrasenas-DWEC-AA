@@ -1,29 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <main>
-    <ul></ul>
-  </main>
-  <script>
-    let drawData = (data) => {
-      data.forEach(category => {
-        let parent = document.getElementsByTagName('ul')[0]
-        let child = document.createElement('li')
-        // child.innerText = JSON.stringify(category)
-        child.innerText = category.name
-        parent.appendChild(child)
-      })
-    }
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controlador de Categorías</title>
+    <script src="js/api.js" defer></script>
+    <script src="js/index.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
 
-    fetch("http://localhost:3000/categories")
-      .then(res => res.json())
-      .then(data => drawData(data))
-  </script>
-</body>
+  <body>
+    <header>
+      <h1>Controlador de Categorías</h1>
+      <div class="acciones-superiores">
+        <button id="btn-crear-categoria">Crear Categoría</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="panel-categorias">
+        <h2>Panel Lateral</h2>
+        <ul id="lista-categorias"></ul>
+      </aside>
+      <section class="panel-webs"></section>
+    </main>
+
+    <div id="categoria-modal" class="modal oculto">
+      <div class="contenido-modal">
+        <h3>Nueva categoría</h3>
+        <label for="nombre-categoria">Nombre</label>
+        <input
+          type="text"
+          id="nombre-categoria"
+          placeholder="Introduce el nombre de la categoría"
+        />
+        <p id="error-nombre-categoria" class="error"></p>
+        <div class="botones-modal">
+          <button id="btn-cancelar-categoria" type="button">Cancelar</button>
+          <button id="btn-guardar-categoria" type="button">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
