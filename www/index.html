@@ -7,9 +7,8 @@
     <title>Controlador de Categorías</title>
     <script src="js/api.js" defer></script>
     <script src="js/index.js" defer></script>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-
   <body>
     <header>
       <h1>Controlador de Categorías</h1>
@@ -23,7 +22,20 @@
         <h2>Panel Lateral</h2>
         <ul id="lista-categorias"></ul>
       </aside>
-      <section class="panel-webs"></section>
+
+      <section class="panel-webs">
+        <table>
+          <thead>
+            <tr>
+              <th>Sitio</th>
+              <th>Usuario</th>
+              <th>Fecha de creación</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista-webs"></tbody>
+        </table>
+      </section>
     </main>
 
     <div id="categoria-modal" class="modal oculto">
