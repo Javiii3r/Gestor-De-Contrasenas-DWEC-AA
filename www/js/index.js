@@ -2,6 +2,7 @@
 const btnCrearCategoria = document.getElementById("btn-crear-categoria");
 const modalCategoria = document.getElementById("categoria-modal");
 const inputNombre = document.getElementById("nombre-categoria");
+const selectIcono = document.getElementById("icono-categoria");
 const errorNombre = document.getElementById("error-nombre-categoria");
 const btnCancelar = document.getElementById("btn-cancelar-categoria");
 const btnGuardar = document.getElementById("btn-guardar-categoria");
@@ -14,6 +15,7 @@ let categoriaSeleccionadaId = null;
 // 2. EVENTOS DE NAVEGACIÓN Y MODAL
 btnCrearCategoria.addEventListener("click", () => {
   inputNombre.value = "";
+  selectIcono.value = "📁";
   errorNombre.innerText = "";
   modalCategoria.classList.remove("oculto");
 });
@@ -35,12 +37,16 @@ async function cargarCategorias() {
   try {
     const categorias = await api.getCategories();
     listaCategorias.innerHTML = "";
+    const iconosGuardados =
+      JSON.parse(localStorage.getItem("iconosCategorias")) || {};
 
     categorias.forEach((categoria) => {
       const li = document.createElement("li");
 
       const spanNombre = document.createElement("span");
-      spanNombre.innerText = categoria.name;
+      const icono = iconosGuardados[categoria.id] || "📁";
+      spanNombre.dataset.nombre = categoria.name;
+      spanNombre.innerText = `${icono} ${categoria.name}`;
 
       const btnEliminar = document.createElement("button");
       btnEliminar.innerText = "X";
@@ -55,6 +61,13 @@ async function cargarCategorias() {
         evento.stopPropagation();
         try {
           await api.deleteCategory(categoria.id);
+
+          delete iconosGuardados[categoria.id];
+          localStorage.setItem(
+            "iconosCategorias",
+            JSON.stringify(iconosGuardados),
+          );
+
           if (categoriaSeleccionadaId === categoria.id) {
             categoriaSeleccionadaId = null;
             listaWebs.innerHTML = "";
@@ -152,7 +165,8 @@ btnGuardar.addEventListener("click", async () => {
   const itemsActuales = Array.from(listaCategorias.querySelectorAll("li"));
   const yaExiste = itemsActuales.some(
     (li) =>
-      li.querySelector("span").innerText.toLowerCase() === nombre.toLowerCase(),
+      li.querySelector("span").dataset.nombre.toLowerCase() ===
+      nombre.toLowerCase(),
   );
   if (yaExiste) {
     errorNombre.innerText = "Ya existe una categoría con ese nombre.";
@@ -160,7 +174,13 @@ btnGuardar.addEventListener("click", async () => {
   }
 
   try {
-    await api.createCategory(nombre);
+    const nuevaCategoria = await api.createCategory(nombre);
+
+    const iconosGuardados =
+      JSON.parse(localStorage.getItem("iconosCategorias")) || {};
+    iconosGuardados[nuevaCategoria.id] = selectIcono.value;
+    localStorage.setItem("iconosCategorias", JSON.stringify(iconosGuardados));
+
     modalCategoria.classList.add("oculto");
     cargarCategorias();
   } catch (error) {
