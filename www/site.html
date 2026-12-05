@@ -7,7 +7,7 @@
     <title>Añadir Sitio</title>
     <script src="js/api.js" defer></script>
     <script src="js/site.js" defer></script>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header>
@@ -34,6 +34,19 @@
         <div>
           <label for="site-password">Password *</label>
           <input type="password" id="site-password" placeholder="********" />
+          <div class="grupo-password-botones">
+            <button type="button" id="btn-generar-pass">Generar segura</button>
+            <button type="button" id="btn-ver-pass">Mostrar</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="site-description">Descripción</label>
+          <textarea
+            id="site-description"
+            rows="3"
+            placeholder="Notas opcionales..."
+          ></textarea>
         </div>
 
         <p id="error-site" class="error"></p>
