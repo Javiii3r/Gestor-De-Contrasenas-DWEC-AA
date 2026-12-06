@@ -234,11 +234,10 @@ textarea:focus {
 .botones-modal,
 .botones-form {
   display: flex;
+  flex-direction: row;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--borde-sutil);
 }
 
 .error {
@@ -249,7 +248,8 @@ textarea:focus {
 
 #form-site {
   background-color: var(--bg-panel);
-  border: 1px solid var(--borde-sutil);
+  border: 1px solid var(--verde-neon);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
   border-radius: 14px;
   padding: 28px;
   max-width: 540px;
@@ -259,14 +259,22 @@ textarea:focus {
   gap: 16px;
 }
 
-#form-site > div {
+#form-site > div:not(.botones-form) {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.grupo-password-botones {
+.grupo-password {
   display: flex;
   gap: 8px;
-  margin-top: 6px;
+  align-items: center;
+}
+
+.grupo-password input {
+  flex: 1;
+}
+
+.grupo-password button {
+  white-space: nowrap;
 }

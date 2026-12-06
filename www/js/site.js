@@ -7,7 +7,6 @@ const inputName = document.getElementById("site-name");
 const inputUrl = document.getElementById("site-url");
 const inputUser = document.getElementById("site-user");
 const inputPassword = document.getElementById("site-password");
-const inputDescription = document.getElementById("site-description");
 const errorSite = document.getElementById("error-site");
 const btnCancelar = document.getElementById("btn-cancelar-site");
 const btnGenerarPass = document.getElementById("btn-generar-pass");
@@ -69,7 +68,6 @@ formSite.addEventListener("submit", async (evento) => {
   const url = inputUrl.value.trim();
   const user = inputUser.value.trim();
   const password = inputPassword.value.trim();
-  const description = inputDescription.value.trim();
 
   if (name === "" || user === "" || password === "") {
     errorSite.innerText =
@@ -83,7 +81,6 @@ formSite.addEventListener("submit", async (evento) => {
       url,
       user,
       password,
-      description,
     });
     window.location.href = "index.html";
   } catch (error) {
